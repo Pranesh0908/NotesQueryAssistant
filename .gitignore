@@ -1,0 +1,19 @@
+# Environment secrets (keep .env.example tracked)
+.env
+**/.env
+
+# Node
+node_modules/
+dist/
+npm-debug.log*
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local data & uploads
+backend/uploads/
+backend/uploads_test*/
+ai-service/chroma_db/
