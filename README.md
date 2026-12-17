@@ -9,7 +9,7 @@ A full-stack Retrieval-Augmented Generation (RAG) web application where users up
 - **Frontend (`frontend/`):** React (Vite), React Router, Axios (with automatic JWT refresh), `pdfjs-dist` viewer, plain responsive CSS with Light/Dark mode.
 - **Backend (`backend/`):** Node.js + Express, Mongoose, JWT (access + rotating refresh tokens), `bcrypt`, Zod validation, `helmet`, `cors`, `express-rate-limit`, `multer`.
 - **Database:** MongoDB (local or Atlas).
-- **AI Service (`ai-service/`):** Private internal Python FastAPI service, PyMuPDF (`fitz`), Tesseract OCR fallback for scanned pages, 500–800 token chunking (10–15% overlap), `sentence-transformers` embeddings, persistent ChromaDB vector store, and Google Gemini via the official `google-genai` SDK wrapped in `llm.py`.
+- **AI Service (`ai-service/`):** Private internal Python FastAPI service, PyMuPDF (`fitz`), Tesseract OCR fallback for scanned pages, 500–800 token chunking (10–15% overlap), Gemini Embeddings API (`gemini-embedding-001`), persistent ChromaDB vector store, and Google Gemini via the official `google-genai` SDK wrapped in `llm.py`.
 
 ---
 

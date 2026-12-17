@@ -12,14 +12,14 @@ class Settings(BaseSettings):
     port: int = 8000
     internal_api_key: str = "dev_internal_api_key_change_me"
     chroma_dir: str = "./chroma_db"
-    chroma_collection: str = "notes_chunks"
-    embedding_model: str = "all-MiniLM-L6-v2"
+    chroma_collection: str = "notes_chunks_gemini"
+    embedding_model: str = "gemini-embedding-001"
 
     llm_provider: str = "gemini"
     llm_model: str = "gemini-3.5-flash-lite"
     gemini_api_key: str = ""
 
-    similarity_threshold: float = 0.24
+    similarity_threshold: float = 0.55
     top_k: int = 6
 
     chunk_min_tokens: int = 500

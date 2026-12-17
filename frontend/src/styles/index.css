@@ -53,14 +53,20 @@ a:hover {
 }
 
 .app-shell {
-  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
 
+.app-shell:has(.gpt-shell) {
+  height: 100dvh;
+  overflow: hidden;
+}
+
 /* Navbar */
 .navbar {
-  height: 56px;
+  min-height: 56px;
+  flex-shrink: 0;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   position: sticky;
@@ -582,11 +588,39 @@ a:hover {
 
 @media (max-width: 640px) {
   .navbar-inner {
-    flex-wrap: wrap;
+    padding: 0 0.65rem;
+    gap: 0.35rem;
+    flex-wrap: nowrap;
   }
 
-  .user-name {
+  .brand-text,
+  .user-pill,
+  .theme-label {
     display: none;
+  }
+
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    font-size: 0.78rem;
+  }
+
+  .nav-links {
+    gap: 0.15rem;
+  }
+
+  .nav-link {
+    padding: 0.25rem 0.42rem;
+    font-size: 0.78rem;
+  }
+
+  .nav-actions {
+    gap: 0.35rem;
+  }
+
+  .nav-actions .btn-sm {
+    padding: 0.3rem 0.55rem;
+    font-size: 0.78rem;
   }
 
   .doc-item {
@@ -598,6 +632,40 @@ a:hover {
     width: 100%;
     display: flex;
     justify-content: flex-end;
+  }
+
+  .modal-card,
+  .pdf-modal-card {
+    padding: 1rem;
+    max-height: 94vh;
+  }
+
+  .gpt-topbar {
+    padding: 0 0.65rem;
+  }
+
+  .scope-trigger-label {
+    max-width: 140px;
+  }
+
+  .scope-popover {
+    width: min(310px, calc(100vw - 1.5rem));
+  }
+
+  .gpt-thread-scroll {
+    padding: 0.75rem 0.75rem 1rem;
+  }
+
+  .gpt-composer-dock {
+    padding: 0.3rem 0.75rem 0.65rem;
+  }
+
+  .gpt-welcome h1 {
+    font-size: 1.3rem;
+  }
+
+  .gpt-disclaimer {
+    font-size: 0.68rem;
   }
 }
 
@@ -1593,12 +1661,10 @@ a:hover {
 
 /* ChatGPT-Style Workspace UI */
 .gpt-shell {
-  position: fixed;
-  top: 56px;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  position: relative;
   display: flex;
+  flex: 1;
+  min-height: 0;
   overflow: hidden;
   background: var(--bg);
 }
@@ -2196,16 +2262,16 @@ input:-webkit-autofill:focus {
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.45);
-    z-index: 35;
+    z-index: 45;
   }
 
   .gpt-sidebar {
     position: fixed;
-    top: 56px;
+    top: 0;
     bottom: 0;
     left: 0;
-    height: auto;
-    z-index: 40;
+    height: 100dvh;
+    z-index: 50;
     width: 260px;
     transform: translateX(0);
   }

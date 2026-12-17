@@ -166,3 +166,31 @@ def test_llm_provider_reads_llm_model_from_env(monkeypatch):
     assert isinstance(provider, GeminiLLMProvider)
     assert provider._model == "gemini-2.5-pro"
     get_settings.cache_clear()
+
+
+def test_gemini_embeddings_normalizes_and_batches(monkeypatch):
+    import math
+    from types import SimpleNamespace
+    import embeddings
+
+    calls = []
+
+    class FakeModels:
+        def embed_content(self, model, contents, config):
+            calls.append({"model": model, "contents": list(contents), "task_type": config.task_type})
+            return SimpleNamespace(
+                embeddings=[SimpleNamespace(values=[3.0, 4.0]) for _ in contents]
+            )
+
+    fake_client = SimpleNamespace(models=FakeModels())
+    monkeypatch.setattr(embeddings, "_get_client", lambda: fake_client)
+
+    vecs = embeddings.embed_texts(["chunk one", "chunk two"])
+    assert len(vecs) == 2
+    assert math.isclose(vecs[0][0], 0.6, rel_tol=1e-6)
+    assert math.isclose(vecs[0][1], 0.8, rel_tol=1e-6)
+    assert calls[0]["task_type"] == "RETRIEVAL_DOCUMENT"
+
+    q_vec = embeddings.embed_query("my query")
+    assert math.isclose(q_vec[0], 0.6, rel_tol=1e-6)
+    assert calls[1]["task_type"] == "RETRIEVAL_QUERY"

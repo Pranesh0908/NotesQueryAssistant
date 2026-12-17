@@ -51,7 +51,8 @@ export function Navbar() {
             aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
             title="Toggle dark mode"
           >
-            {theme === 'dark' ? '☀ Light' : '🌙 Dark'}
+            <span aria-hidden="true">{theme === 'dark' ? '☀' : '🌙'}</span>
+            <span className="theme-label">{theme === 'dark' ? ' Light' : ' Dark'}</span>
           </button>
 
           {user ? (
